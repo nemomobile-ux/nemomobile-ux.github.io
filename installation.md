@@ -23,7 +23,19 @@ For developing look on [Software Development Kit](/sdk/) and our [Application Pr
 
 ## KVM/XEN
 
-* Download latest qcow2 image from [OBS](https://download.opensuse.org/repositories/devel:/NemoMobile/images/) (for example [openSUSE-Tumbleweed-x86_64-NEMO-efi.x86_64-2025.12.13-Build12.1.qcow2](https://download.opensuse.org/repositories/devel:/NemoMobile/images/openSUSE-Tumbleweed-x86_64-NEMO-efi.x86_64-2025.12.13-Build12.1.qcow2))
-* Use it as a disk image of virtual machine
-* Start virtual machine
+* Download the latest `openSUSE-Tumbleweed-x86_64-NEMO-efi.x86_64-*.raw.xz` image from [OBS](https://download.opensuse.org/repositories/devel:/NemoMobile/images/)
+* Unpack it and convert it to qcow2:
+  ```
+  xz -d openSUSE-Tumbleweed-x86_64-NEMO-efi.x86_64-*.raw.xz
+  qemu-img convert -f raw -O qcow2 openSUSE-Tumbleweed-x86_64-NEMO-efi.x86_64-*.raw nemo.qcow2
+  ```
+* Import it as a virtual machine with UEFI firmware and virtio graphics:
+  ```
+  virt-install --name nemo --memory 4096 --vcpus 2 \
+      --disk path=nemo.qcow2,bus=virtio --import \
+      --boot uefi --os-variant opensusetumbleweed \
+      --graphics spice --video virtio
+  ```
+  In virt-manager, choose **Import existing disk image**, then **Customize configuration before install** and set **Firmware** to UEFI.
+* If the screen stays black, enable 3D acceleration: `--video virtio,accel3d=yes --graphics spice,gl.enable=yes,listen=none`
 * login `root/linux` or `nemo/1234`
