@@ -4,9 +4,8 @@ permalink: /installation/
 title: "Installation"
 ---
 
-Glacier UI is the next interface for NemoMobile.
-It is a new UI, created and built by the community, and made with the latest technologies like Qt 6 and Wayland.
-For developing look on [Software Development Kit](/sdk/) and our [Application Programming Interface](/qtquickcontrols-nemo/) documentation.
+Nemo Mobile is a Linux distribution for phones and tablets, based on openSUSE Tumbleweed, with the user interface [Glacier](/glacier-home/).
+To develop for it, see the [software developer kit](/sdk/) and the [components](/qtquickcontrols-nemo/).
 
 # Try it
 

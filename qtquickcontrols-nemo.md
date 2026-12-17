@@ -4,67 +4,109 @@ permalink: /qtquickcontrols-nemo/
 title: "Components"
 ---
 
+Nemo apps are written in QML with Qt 6. They use two libraries of the project.
 
 ## libglacierapp
 
-The libglacierapp is available on [github](https://github.com/nemomobile-ux/libglacierapp/).
+[libglacierapp](https://github.com/nemomobile-ux/libglacierapp) starts the app: it loads the translations and the main QML file, and it opens the
+window in the same way for each app. We recommend it for new apps.
 
-It brings uniform approach to window position handling and translations. It is recommened to use it on Nemo.
+## Qt Quick Controls Nemo
 
-## QtQuick Controls components
+[qtquickcontrols-nemo](https://github.com/nemomobile-ux/qtquickcontrols-nemo) contains the controls with the Nemo design. They work with touch and
+with a keyboard, in portrait and in landscape.
 
-Current version of QtQuick Controls available on [github](https://github.com/nemomobile-ux/qtquickcontrols-nemo). 
+To try all controls on a device, open the app **Glacier components**. Its
+[source code](https://github.com/nemomobile-ux/qtquickcontrols-nemo/tree/master/examples) shows how to use each control.
 
-### Basic components
+### Controls
 
-* ActionButton
+Import `Nemo.Controls`.
+
+#### Windows and pages
+
 * ApplicationWindow
-* Button
-* ButtonRow
-* Checkbox
-* DatePicker
-* ErrorStackPage
-* GlacierRoller
-* GlacierRollerItem
+* Page
 * Header
 * HeaderToolsLayout
-* IconButton
-* InverseMouseArea
-* Label
-* ListView
-* ListViewItemWithActions
-* NemoIcon
-* Page
-* ProgressBar
-* ScrollDecorator
-* SelectRoller
-* Slider
-* Spinner
-* Tabs
-* TextField
-* TimePicker
+* HeaderToolsIndicator
 * ToolButton
 
-[![progressbars](/images/qtquickcontrols/progressbars-160.png)](/images/qtquickcontrols/progressbars.png)
-[![buttons](/images/qtquickcontrols/buttons-160.png)](/images/qtquickcontrols/buttons.png)
-[![button row](/images/qtquickcontrols/button_row-160.png)](/images/qtquickcontrols/button_row.png)
-[![switch](/images/qtquickcontrols/switch-160.png)](/images/qtquickcontrols/switch-160.png)
-[![date picker](/images/qtquickcontrols/date_picker-160.png)](/images/qtquickcontrols/date_picker.png)
-[![list view](/images/qtquickcontrols/listview-160.png)](/images/qtquickcontrols/listview.png)
-[![selectroller](/images/qtquickcontrols/select_roller-160.png)](/images/qtquickcontrols/select_roller.png)
-[![sliders](/images/qtquickcontrols/sliders-160.png)](/images/qtquickcontrols/sliders.png)
-[![tabs](/images/qtquickcontrols/tabs1-160.png)](/images/qtquickcontrols/tabs1.png)
-[![tabs](/images/qtquickcontrols/tabs2-160.png)](/images/qtquickcontrols/tabs2.png)
-[![text input](/images/qtquickcontrols/text_input-160.png)](/images/qtquickcontrols/text_input.png)
-[![time picker](/images/qtquickcontrols/time_picker-160.png)](/images/qtquickcontrols/time_picker.png)
+[![Window with a header, tools, and a list](/images/glacier/controls/window-160.png)](/images/glacier/controls/window.png)
 
+#### Buttons
+
+* Button
+* ButtonRow
+* IconButton
+* CheckBox
+
+[![Button](/images/glacier/controls/buttons-160.png)](/images/glacier/controls/buttons.png)
+[![IconButton](/images/glacier/controls/iconbutton-160.png)](/images/glacier/controls/iconbutton.png)
+[![CheckBox](/images/glacier/controls/switch-160.png)](/images/glacier/controls/switch.png)
+[![ButtonRow](/images/glacier/controls/buttonrow-320.png)](/images/glacier/controls/buttonrow.png)
+
+#### Tabs
+
+* TabButton
+
+[![TabButton](/images/glacier/controls/tabs1-160.png)](/images/glacier/controls/tabs1.png)
+
+#### Text and icons
+
+* Label
+* TextField
+* NemoIcon
+
+[![Label](/images/glacier/controls/label-160.png)](/images/glacier/controls/label.png)
+[![TextField](/images/glacier/controls/text_input-160.png)](/images/glacier/controls/text_input.png)
+[![NemoIcon](/images/glacier/controls/nemoicon-160.png)](/images/glacier/controls/nemoicon.png)
+
+#### Values and progress
+
+* Slider
+* ProgressBar
+* Spinner
+* RingIndicator
+
+[![Slider](/images/glacier/controls/sliders-160.png)](/images/glacier/controls/sliders.png)
+[![ProgressBar](/images/glacier/controls/progressbars-160.png)](/images/glacier/controls/progressbars.png)
+[![Spinner](/images/glacier/controls/spinner-160.png)](/images/glacier/controls/spinner.png)
+[![RingIndicator](/images/glacier/controls/ringindicator-160.png)](/images/glacier/controls/ringindicator.png)
+
+#### Lists
+
+* ListView
+* ListViewItemWithActions
+* ActionButton
+* ScrollDecorator
+* GlacierRoller
+* GlacierRollerItem
+
+To open the actions of an item, touch and hold it.
+
+[![ListView with an open action of an item](/images/glacier/controls/listview-160.png)](/images/glacier/controls/listview.png)
+[![GlacierRoller](/images/glacier/controls/select_roller-160.png)](/images/glacier/controls/select_roller.png)
+
+#### Date and time
+
+* DatePicker
+* TimePicker
+
+[![DatePicker](/images/glacier/controls/date_picker-160.png)](/images/glacier/controls/date_picker.png)
+[![TimePicker](/images/glacier/controls/time_picker-160.png)](/images/glacier/controls/time_picker.png)
 
 ### Dialogs
 
-* SimpleDialog
-* QueryDialog
-* SelectionDialog
+Import `Nemo.Dialogs`.
 
-[![dialog](/images/qtquickcontrols/dialog-160.png)](/images/qtquickcontrols/dialog.png)
-[![dialog2](/images/qtquickcontrols/dialog2-160.png)](/images/qtquickcontrols/dialog2.png)
-[![dialog3](/images/qtquickcontrols/dialog3-160.png)](/images/qtquickcontrols/dialog3.png)
+* Dialog: a message with one button
+* QueryDialog: a question, on the full screen or inline
+* SelectionDialog: a choice from a list
+* CustomDialog: a dialog with your own content
+
+[![Dialog](/images/glacier/controls/dialog-160.png)](/images/glacier/controls/dialog.png)
+[![QueryDialog](/images/glacier/controls/querydialog-160.png)](/images/glacier/controls/querydialog.png)
+[![QueryDialog, inline](/images/glacier/controls/querydialog-inline-160.png)](/images/glacier/controls/querydialog-inline.png)
+[![SelectionDialog](/images/glacier/controls/selectiondialog-160.png)](/images/glacier/controls/selectiondialog.png)
+[![CustomDialog](/images/glacier/controls/customdialog-160.png)](/images/glacier/controls/customdialog.png)
