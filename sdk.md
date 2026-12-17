@@ -1,57 +1,77 @@
 ---
 layout: post
 title: Software developer kit
-description: Getting and setup Nemo SDK
+description: Build and test Nemo Mobile software
 ---
 
-## Getting Nemo SDK
+Nemo Mobile is based on openSUSE Tumbleweed. You need no special development kit: build in the virtual machine, or in any
+openSUSE Tumbleweed system or container.
 
-Install [nemomobile into Virtualbox](/installation/). Install `manjaro-arm-tools` and `base-devel` packages
+## Get a system
 
-```
-pacman -Syyu
-pacman -S manjaro-arm-tools base-devel
-```
-
-## Build packages
-
-Start with Nemo packaging repository [packaging repository](https://github.com/nemomobile-ux/nemo-packaging) or with [manjaro-arm packages](https://gitlab.manjaro.org/manjaro-arm/packages/community/nemo-ux).
-The build procedure is given by scripts in `PKGBUILD` file. 
-
-### x86_64 build:
+Install the [virtual machine image](/installation/#kvmxen). You can also use openSUSE Tumbleweed without Nemo Mobile.
+In that case, add the Nemo Mobile repository as root:
 
 ```bash
-cd ./glacier-browser-git # enter the package directory
-makepkg # build package
-pacman -U glacier-browser*pkg* # install package
+zypper addrepo -f https://download.opensuse.org/repositories/devel:/NemoMobile/openSUSE_Tumbleweed/devel:NemoMobile.repo
+zypper refresh
 ```
 
-### aarch64 build:
+## Build an app
 
-```
-buildarmpkg -k -p glacier-browser-git # skip -k when want clean chroot
+This example builds the browser.
+
+1. As root, install the tools and the build dependencies of the package:
+
+   ```bash
+   zypper install git gcc-c++ cmake ninja
+   zypper source-install -d glacier-browser
+   ```
+
+1. Get the source code and build it:
+
+   ```bash
+   git clone https://github.com/nemomobile-ux/glacier-browser.git
+   cd glacier-browser
+   cmake -S . -B build -G Ninja
+   cmake --build build
+   ```
+
+1. To replace the installed version, run the following command as root:
+
+   ```bash
+   cmake --install build
+   ```
+
+The names of the packages and of the repositories differ in some cases. For example, the package of `glacier-home` is
+`lipstick-glacier-home`.
+
+For the controls and an example app, see [Components](/qtquickcontrols-nemo/).
+
+## Build a package
+
+The packages are built in the [Open Build Service](https://build.opensuse.org/project/show/devel:NemoMobile) (OBS) for
+x86_64 and aarch64. With an OBS account and the tool `osc`, you can build a package on your computer:
+
+```bash
+osc checkout devel:NemoMobile/glacier-browser
+cd devel:NemoMobile/glacier-browser
+osc build openSUSE_Tumbleweed x86_64
 ```
 
-The command expects working repository in chroot configuration:
-```
-/var/lib/manjaro-arm-tools/pkg/aarch64/etc/pacman.conf
+To change a package, branch it, commit your change, and create a submit request:
+
+```bash
+osc branch devel:NemoMobile/glacier-browser
+osc submitrequest
 ```
 
-To add new package into repository copy the file into directory and run repo-add:
-```
-repo-add -q "nemomobile.db.tar.xz" "*.pkg.tar.*"
-```
+## Build an image
 
-## Building rootfs
+OBS also builds the images:
 
-The rootfs images are based on packages it self and recipe how to bake them together.
-There is a list of packages to use, list of services to enable, and other configuration. This
-is specific for device and desktop environment. This is in arm-profiles repository. The
-`buildarmimg` downloads upstream repository after first run into `/usr/share/manjaro-arm-tools/profiles/arm-profiles`.
-This folder should be replaced by nemomobile branch from [arm-profiles](https://github.com/nemomobile-ux/arm-profiles/tree/nemomobile) repository.
+* [devel:NemoMobile](https://build.opensuse.org/project/show/devel:NemoMobile), package `JeOS`: virtual machine and PinePhone
+* [devel:NemoMobile:hw:pine64](https://build.opensuse.org/project/show/devel:NemoMobile:hw:pine64): packages and the image
+  for devices of PINE64
 
-The rootfs image could be build as follows:
-
-```
-sudo buildarmimg -d pinephone -e nemomobile -k https://img.nemomobile.net/manjaro/10.2021/devel/aarch64/nemomobile.db
-```
+The `.kiwi` file of an image lists its packages, and `config.sh` sets it up.

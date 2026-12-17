@@ -9,18 +9,18 @@ and checking out our GitHub repos. You can ask us for help and we will be happy 
 
 ## Document
 
-This website is created using Jekyll. Fork [repository](https://github.com/nemomobile-ux/nemomobile-ux.github.io), make your changes, and create merge request.
+This website is created using Jekyll. Fork [repository](https://github.com/nemomobile-ux/nemomobile-ux.github.io), make your changes, and create a pull request.
 
 ## Code
 
 You should start with [Installation]({% link installation.md %}) and [SDK]({% link sdk.md %}).
 
-Then it depends on what you want contribute to:
+Then it depends on what you want to contribute to:
 
-* the window manager and homescreen is described at [glacier-home]({% link glacier-home.md %}) page,
-* the applications are based on [QtQuick controls components]({% link qtquickcontrols-nemo.md %}),
-* the list of components could be found [nemo-packaging](https://github.com/nemomobile-ux/nemo-packaging/) repository,
-* Nemomobile is based on Manjaro Linux. Please follow their [guidelines for contributing](https://forum.manjaro.org/t/wiki-how-to-contribute-to-manjaro-arm/35461).
+* the home screen and the window manager are described on the page [Glacier Home]({% link glacier-home.md %})
+* the apps use the [components]({% link qtquickcontrols-nemo.md %})
+* all source code is in the [nemomobile-ux](https://github.com/nemomobile-ux) organization on GitHub
+* Nemo Mobile is based on openSUSE Tumbleweed; the packages are in the project [devel:NemoMobile](https://build.opensuse.org/project/show/devel:NemoMobile) of the Open Build Service
 
 ## Translate
 
