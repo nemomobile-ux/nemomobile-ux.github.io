@@ -10,6 +10,7 @@ deviceReleased: 2020
 linuxKernel: 5.15.5
 nemoVersion: 0.7
 installLink: "/installation/"
+imagesLink: "https://download.opensuse.org/repositories/devel:/NemoMobile:/hw:/pine64/images/"
 buyLink: "https://pine64.com/"
 tag: "promoted"
 subforum: "88/pinephone"

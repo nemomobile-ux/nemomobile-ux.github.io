@@ -35,12 +35,27 @@ description: List of supported devices
                             <!-- p>{{ device.description }}</p -->
                             <ul class="actions">
                                 <li><a href="{{ device.url | relative_url }}" class="button alt">Learn More</a></li>
+                                {% if device.imagesLink %}
+                                <li><a href="{{ device.imagesLink }}" class="button alt">Images</a></li>
+                                {% endif %}
                             </ul>
                         </a>
                     </section>
                 </div>
 
 {% endfor %}
+
+                <div class="3u 6u(narrower)">
+                    <section class="box blog special">
+                        <span class="image featured post-teaser">
+                            <img src="{{ '/images/' | append: site.teaser | relative_url }}" alt="teaser" itemprop="image">
+                            <h4>Beresta devkit (RK3566)</h4>
+                            <ul class="actions">
+                                <li><a href="https://download.opensuse.org/repositories/devel:/NemoMobile:/hw:/beresta/images/" class="button alt">Images</a></li>
+                            </ul>
+                        </span>
+                    </section>
+                </div>
 
 
 
