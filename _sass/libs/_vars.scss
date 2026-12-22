@@ -1,5 +1,3 @@
-@use 'sass:color';
-
 // Misc.
 	$misc: (
 		z-index-base:		10000
@@ -47,49 +45,49 @@
 
 		accent1: (
 			bg:				#666,
-			fg:				color.mix(#666, #ffffff, 25%),
+			fg:				mix(#666, #ffffff, 25%),
 			fg-bold:		#ffffff,
-			fg-light:		color.mix(#666, #ffffff, 40%)
+			fg-light:		mix(#666, #ffffff, 40%)
 		),
 
 		accent2: (
 			bg:				#b3470f,
-			fg:				color.mix(#b3470f, #ffffff, 25%),
+			fg:				mix(#b3470f, #ffffff, 25%),
 			fg-bold:		#ffffff,
-			fg-light:		color.mix(#b3470f, #ffffff, 40%)
+			fg-light:		mix(#b3470f, #ffffff, 40%)
 		),
 
 		accent3: (
 			bg:				#2b7a66,
-			fg:				color.mix(#2b7a66, #ffffff, 25%),
+			fg:				mix(#2b7a66, #ffffff, 25%),
 			fg-bold:		#ffffff,
-			fg-light:		color.mix(#2b7a66, #ffffff, 40%)
+			fg-light:		mix(#2b7a66, #ffffff, 40%)
 		),
 
 		accent4: (
 			bg:				#4f727e,
-			fg:				color.mix(#4f727e, #ffffff, 25%),
+			fg:				mix(#4f727e, #ffffff, 25%),
 			fg-bold:		#ffffff,
-			fg-light:		color.mix(#4f727e, #ffffff, 40%)
+			fg-light:		mix(#4f727e, #ffffff, 40%)
 		),
 
 		accent5: (
 			bg:				#80631f,
-			fg:				color.mix(#80631f, #ffffff, 25%),
+			fg:				mix(#80631f, #ffffff, 25%),
 			fg-bold:		#ffffff,
-			fg-light:		color.mix(#80631f, #ffffff, 40%)
+			fg-light:		mix(#80631f, #ffffff, 40%)
 		),
         accent6: (
 			bg:				#006fb0,
-			fg:				color.mix(#006fb0, #ffffff, 25%),
+			fg:				mix(#006fb0, #ffffff, 25%),
 			fg-bold:		#ffffff,
-			fg-light:		color.mix(#006fb0, #ffffff, 40%)
+			fg-light:		mix(#006fb0, #ffffff, 40%)
 		),
         accent7: (
 			bg:				#80631f,
-			fg:				color.mix(#80631f, #ffffff, 25%),
+			fg:				mix(#80631f, #ffffff, 25%),
 			fg-bold:		#ffffff,
-			fg-light:		color.mix(#80631f, #ffffff, 40%)
+			fg-light:		mix(#80631f, #ffffff, 40%)
 		)
 
 	);

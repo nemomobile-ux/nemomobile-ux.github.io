@@ -1,51 +1,17 @@
 ---
 ---
-@use 'sass:color';
-@use 'libs/mixins' as *;
-@use 'libs/skel' as *;
-@use 'libs/vars' as *;
+@import 'libs/vars';
+@import 'libs/functions';
+@import 'libs/mixins';
 @import url("https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,300italic,400italic");
-
-/// Gets a duration value.
-/// @param {string} $keys Key(s).
-/// @return {string} Value.
-@function _duration($keys...) {
-  @return val($duration, $keys...);
-}
-
-/// Gets a font value.
-/// @param {string} $keys Key(s).
-/// @return {string} Value.
-@function _font($keys...) {
-  @return val($font, $keys...);
-}
-
-/// Gets a misc value.
-/// @param {string} $keys Key(s).
-/// @return {string} Value.
-@function _misc($keys...) {
-  @return val($misc, $keys...);
-}
-
-/// Gets a palette value.
-/// @param {string} $keys Key(s).
-/// @return {string} Value.
-@function _palette($keys...) {
-  @return val($palette, $keys...);
-}
-
-/// Gets a size value.
-/// @param {string} $keys Key(s).
-/// @return {string} Value.
-@function _size($keys...) {
-  @return val($size, $keys...);
-}
 
 /*
   Alpha by HTML5 UP
   html5up.net | @ajlkn
   Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
 */
+
+  @import "libs/skel";
 
   @include skel-breakpoints((
     wide: '(max-width: 1680px)',
@@ -989,11 +955,11 @@ a.btn-social:hover {
     white-space: nowrap;
 
     &:hover {
-      background-color: color.adjust(_palette(accent1, bg), $lightness: 5%);
+      background-color: lighten(_palette(accent1, bg), 5);
     }
 
     &:active {
-      background-color: color.adjust(_palette(accent1, bg), $lightness: -5%);
+      background-color: darken(_palette(accent1, bg), 5);
     }
 
     &.icon {
@@ -1049,11 +1015,11 @@ a.btn-social:hover {
       color: _palette(accent2, fg-bold) !important;
 
       &:hover {
-        background-color: color.adjust(_palette(accent2, bg), $lightness: -5%);
+        background-color: darken(_palette(accent2, bg), 5);
       }
 
       &:active {
-        background-color: color.adjust(_palette(accent2, bg), $lightness: -10%);
+        background-color: darken(_palette(accent2, bg), 10);
       }
     }
 
@@ -1206,7 +1172,7 @@ a.btn-social:hover {
 
           &.active {
             a:not(.button) {
-              background-color: color.adjust(_palette(header, fg-light), $alpha: -0.75);
+              background-color: transparentize(_palette(header, fg-light), 0.75);
             }
           }
 
@@ -1227,11 +1193,11 @@ a.btn-social:hover {
       color: _palette(header, fg-bold);
 
       &:hover {
-        background-color: color.adjust(_palette(header, fg-light), $alpha: -0.75);
+        background-color: transparentize(_palette(header, fg-light), 0.75);
       }
 
       &:active {
-        background-color: color.adjust(_palette(header, fg-light), $alpha: -0.5);
+        background-color: transparentize(_palette(header, fg-light), 0.5);
       }
     }
 
@@ -1297,7 +1263,7 @@ a.btn-social:hover {
   .dropotron {
     background: #fff;
     border-radius: _size(border-radius);
-    box-shadow: 0 2px 0 0 rgba(0,0,0,0.065), inset 0 -1px 0 0 #fff, inset 0 0 0 1px color.adjust(_palette(border), $alpha: -0.5);
+    box-shadow: 0 2px 0 0 rgba(0,0,0,0.065), inset 0 -1px 0 0 #fff, inset 0 0 0 1px transparentize(_palette(border), 0.5);
     list-style: none;
     margin: calc(-0.5em + 1px) 0 0 1px;
     padding: 0.5em 0;
@@ -1337,7 +1303,7 @@ a.btn-social:hover {
       &:before {
         @include vendor('transform', 'rotate(45deg)');
         background: #fff;
-        border: solid 1px color.adjust(_palette(border), $alpha: -0.5);
+        border: solid 1px transparentize(_palette(border), 0.5);
         border-bottom: 0;
         border-right: 0;
         box-shadow: -0.25em -0.125em 0.125em 0 rgba(0,0,0,0.015);
@@ -1794,7 +1760,7 @@ a.btn-social:hover {
         top: 0;
         width: _size(navPanel);
         z-index: _misc(z-index-base) + 2;
-        background: color.adjust(_palette(header, bg), $lightness: -10%);
+        background: darken(_palette(header, bg), 10);
         color: _palette(header, fg);
 
         .link {
