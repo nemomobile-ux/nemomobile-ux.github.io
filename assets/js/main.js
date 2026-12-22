@@ -38,12 +38,31 @@
 				alignment: 'right'
 			});
 
+		// Dropotron moves the menu to the end of the page, so move the keyboard focus there and back.
+			var	$opener = $('#nav .opener > a'),
+				$menu = $('body > .dropotron');
+
+			$opener.on('keydown', function(event) {
+				if (event.key == 'Enter' || event.key == ' ' || event.key == 'ArrowDown') {
+					event.preventDefault();
+					$menu.trigger('doExpand');
+					$menu.find('a')[0].focus({ preventScroll: true });
+				}
+			});
+
+			$menu.on('keydown', function(event) {
+				if (event.key == 'Escape') {
+					$menu.trigger('doCollapse');
+					$opener[0].focus({ preventScroll: true });
+				}
+			});
+
 		// Off-Canvas Navigation.
 
 			// Navigation Button.
 				$(
 					'<div id="navButton">' +
-						'<a href="#navPanel" class="toggle"></a>' +
+						'<a href="#navPanel" class="toggle" aria-label="Menu"></a>' +
 					'</div>'
 				)
 					.appendTo($body);

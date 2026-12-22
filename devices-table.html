@@ -56,7 +56,7 @@ description: Overview of which features works and which doesn't
 
                 {% endfor %}
                 {% assign total = working | plus: notworking | plus:nottested | round %}
-                <td class="{{cat.categoryName}}" style="{% if working == total %}color: #4e9a06;{%elsif working == 0 %}color: #a40000; {%else%}color: #f57900{%endif%}"  > {{ working }} / {{ total }} {%if unknown > 0 %}/ ({{unknown}}?) {%endif%} </td>
+                <td class="{{cat.categoryName}}" style="{% if working == total %}color: #3a7304;{%elsif working == 0 %}color: #a40000; {%else%}color: #a85000{%endif%}"  > {{ working }} / {{ total }} {%if unknown > 0 %}/ ({{unknown}}?) {%endif%} </td>
                 {% endfor %}
         {% endif %}
         </tr>

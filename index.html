@@ -78,14 +78,14 @@ description: Bringing freedom to mobile
 
 						       <span class="image featured post-teaser">
 						       {% if post.image.teaser %}
-                      <img src="{{ '/images/' | append: post.image.teaser | relative_url }}" alt="teaser" itemprop="image" />
+                      <img src="{{ '/images/' | append: post.image.teaser | relative_url }}" alt="" itemprop="image" />
                    {% else %}
-                      <img src="{{ '/images/' | append: site.teaser | relative_url }}" alt="teaser" itemprop="image" />{% endif %}
+                      <img src="{{ '/images/' | append: site.teaser | relative_url }}" alt="" itemprop="image" />{% endif %}
 						       </span>
 						       <h3>{{ post.title }}</h3>
 						       <p>{{ post.description }}</p>
 						       <ul class="actions">
-							       <li><a href="{{ post.url | relative_url }}" class="button alt">Learn More</a></li>
+							       <li><a href="{{ post.url | relative_url }}" class="button alt" aria-label="Learn More: {{ post.title | escape }}">Learn More</a></li>
 						       </ul>
 					       </section>
        

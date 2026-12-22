@@ -32,7 +32,7 @@ There isn’t much to say. Many pull requests have been opened:
 -    [https://github.com/sailfishos/libusb-moded-qt/pull/2](https://github.com/sailfishos/libusb-moded-qt/pull/2)
 -    [https://github.com/sailfishos/libqofono/pull/14](https://github.com/sailfishos/libqofono/pull/14)
 -    [https://github.com/sailfishos/nemo-qml-plugin-time/pull/3](https://github.com/sailfishos/nemo-qml-plugin-time/pull/3)
--    [https://github.com/sailfishos/nemo-qml-plugin-configuration/pull/4]([https://github.com/sailfishos/nemo-qml-plugin-configuration/pull/4)
+-    [https://github.com/sailfishos/nemo-qml-plugin-configuration/pull/4](https://github.com/sailfishos/nemo-qml-plugin-configuration/pull/4)
 -    [https://github.com/nemomobile-ux/lipstick/pull/67](https://github.com/nemomobile-ux/lipstick/pull/67)
 
 And related development branches:

@@ -1,17 +1,51 @@
 ---
 ---
-@import 'libs/vars';
-@import 'libs/functions';
-@import 'libs/mixins';
+@use 'sass:color';
+@use 'libs/mixins' as *;
+@use 'libs/skel' as *;
+@use 'libs/vars' as *;
 @import url("https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,300italic,400italic");
+
+/// Gets a duration value.
+/// @param {string} $keys Key(s).
+/// @return {string} Value.
+@function _duration($keys...) {
+  @return val($duration, $keys...);
+}
+
+/// Gets a font value.
+/// @param {string} $keys Key(s).
+/// @return {string} Value.
+@function _font($keys...) {
+  @return val($font, $keys...);
+}
+
+/// Gets a misc value.
+/// @param {string} $keys Key(s).
+/// @return {string} Value.
+@function _misc($keys...) {
+  @return val($misc, $keys...);
+}
+
+/// Gets a palette value.
+/// @param {string} $keys Key(s).
+/// @return {string} Value.
+@function _palette($keys...) {
+  @return val($palette, $keys...);
+}
+
+/// Gets a size value.
+/// @param {string} $keys Key(s).
+/// @return {string} Value.
+@function _size($keys...) {
+  @return val($size, $keys...);
+}
 
 /*
   Alpha by HTML5 UP
   html5up.net | @ajlkn
   Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
 */
-
-  @import "libs/skel";
 
   @include skel-breakpoints((
     wide: '(max-width: 1680px)',
@@ -60,14 +94,14 @@
 
 a.btn-social:hover {
 /*    color: #eee; */
-    filter: brightness(115%);
+    filter: brightness(85%);
 }
 
 .facebook {
     background-color: #3b5998;
 }
 .twitter {
-    background-color: #55acee;
+    background-color: #1a70ad;
 }
 .pinterest {
     background-color: #cc2127;
@@ -77,11 +111,11 @@ a.btn-social:hover {
 }
 
 .mastodon {
-    background-color: #6364FF;
+    background-color: #5658e8;
 }
 
 .reddit {
-    background-color: #FF5700;
+    background-color: #c23f00;
 }
 
 /* Basic */
@@ -93,7 +127,7 @@ a.btn-social:hover {
   body, input, select, textarea {
     color: _palette(fg);
     font-family: _font(family);
-    font-size: 16pt;
+    font-size: 1.333rem;
     font-weight: 500;//_font(weight);
     line-height: 1.65em;
     letter-spacing: -0.015em;
@@ -107,6 +141,18 @@ a.btn-social:hover {
 
     &:hover {
       border-bottom-color: transparent;
+    }
+  }
+
+  :focus-visible {
+    outline: solid 3px _palette(accent6, bg);
+    outline-offset: 2px;
+  }
+
+  #header, #banner, #navButton, #navPanel {
+    :focus-visible {
+      outline-color: #fff;
+      outline-offset: -3px;
     }
   }
 
@@ -943,11 +989,11 @@ a.btn-social:hover {
     white-space: nowrap;
 
     &:hover {
-      background-color: lighten(_palette(accent1, bg), 5);
+      background-color: color.adjust(_palette(accent1, bg), $lightness: 5%);
     }
 
     &:active {
-      background-color: darken(_palette(accent1, bg), 5);
+      background-color: color.adjust(_palette(accent1, bg), $lightness: -5%);
     }
 
     &.icon {
@@ -980,7 +1026,7 @@ a.btn-social:hover {
 
     &.alt {
       background-color: transparent;
-      box-shadow: inset 0 0 0 2px _palette(border);
+      box-shadow: inset 0 0 0 2px _palette(fg-light);
       color: _palette(fg);
 
       &:hover {
@@ -1003,11 +1049,11 @@ a.btn-social:hover {
       color: _palette(accent2, fg-bold) !important;
 
       &:hover {
-        background-color: lighten(_palette(accent2, bg), 5);
+        background-color: color.adjust(_palette(accent2, bg), $lightness: -5%);
       }
 
       &:active {
-        background-color: darken(_palette(accent2, bg), 5);
+        background-color: color.adjust(_palette(accent2, bg), $lightness: -10%);
       }
     }
 
@@ -1124,7 +1170,7 @@ a.btn-social:hover {
                     }
 
                     .dropdown-content a:not(.button) {
-                        color: #999;
+                        color: _palette(fg);
                     }
 
                     .dropdown-content a:not(.button):hover {
@@ -1160,7 +1206,7 @@ a.btn-social:hover {
 
           &.active {
             a:not(.button) {
-              background-color: transparentize(_palette(header, fg-light), 0.75);
+              background-color: color.adjust(_palette(header, fg-light), $alpha: -0.75);
             }
           }
 
@@ -1181,11 +1227,11 @@ a.btn-social:hover {
       color: _palette(header, fg-bold);
 
       &:hover {
-        background-color: transparentize(_palette(header, fg-light), 0.75);
+        background-color: color.adjust(_palette(header, fg-light), $alpha: -0.75);
       }
 
       &:active {
-        background-color: transparentize(_palette(header, fg-light), 0.5);
+        background-color: color.adjust(_palette(header, fg-light), $alpha: -0.5);
       }
     }
 
@@ -1251,7 +1297,7 @@ a.btn-social:hover {
   .dropotron {
     background: #fff;
     border-radius: _size(border-radius);
-    box-shadow: 0 2px 0 0 rgba(0,0,0,0.065), inset 0 -1px 0 0 #fff, inset 0 0 0 1px transparentize(_palette(border), 0.5);
+    box-shadow: 0 2px 0 0 rgba(0,0,0,0.065), inset 0 -1px 0 0 #fff, inset 0 0 0 1px color.adjust(_palette(border), $alpha: -0.5);
     list-style: none;
     margin: calc(-0.5em + 1px) 0 0 1px;
     padding: 0.5em 0;
@@ -1291,7 +1337,7 @@ a.btn-social:hover {
       &:before {
         @include vendor('transform', 'rotate(45deg)');
         background: #fff;
-        border: solid 1px transparentize(_palette(border), 0.5);
+        border: solid 1px color.adjust(_palette(border), $alpha: -0.5);
         border-bottom: 0;
         border-right: 0;
         box-shadow: -0.25em -0.125em 0.125em 0 rgba(0,0,0,0.015);
@@ -1310,9 +1356,8 @@ a.btn-social:hover {
 /* Banner */
 
   #banner {
-    background-attachment: scroll, fixed;
     background-color: #666;
-    background-image: url('../../images/banner.jpg');
+    background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('../../images/banner.jpg');
     background-position: center center;
     background-repeat: no-repeat;
     background-size: cover;
@@ -1406,9 +1451,6 @@ a.btn-social:hover {
       font-weight: 500;
     }
   }
-  .date {
-    opacity: 0.8;
-  }
   .cover {
     width: 100%;
     height: 100%;
@@ -1433,11 +1475,10 @@ a.btn-social:hover {
 
     .icons {
       a {
-        @include vendor('transition', 'opacity #{_duration(transition)} ease-in-out');
-        opacity: 0.35;
+        color: _palette(fg-light);
 
         &:hover {
-          opacity: 0.75;
+          color: _palette(fg-bold);
         }
       }
     }
@@ -1539,7 +1580,7 @@ a.btn-social:hover {
     /* Basic */
 
       body, input, select, textarea {
-        font-size: 13pt;
+        font-size: 1.083rem;
       }
 
     /* Banner */
@@ -1557,7 +1598,7 @@ a.btn-social:hover {
     /* Basic */
 
       body, input, select, textarea {
-        font-size: 11pt;
+        font-size: 0.917rem;
       }
 
     /* Header */
@@ -1596,7 +1637,7 @@ a.btn-social:hover {
     /* Basic */
 
       body, input, select, textarea {
-        font-size: 11pt;
+        font-size: 0.917rem;
       }
 
     /* Banner */
@@ -1627,7 +1668,7 @@ a.btn-social:hover {
       }
 
       body, input, select, textarea {
-        font-size: 11pt;
+        font-size: 0.917rem;
       }
 
       h2, h3, h4, h5, h6 {
@@ -1721,10 +1762,9 @@ a.btn-social:hover {
           top: 0;
           width: 100%;
           border: 0;
-          outline: 0;
 
           &:before {
-            background: rgba(192,192,192,0.75);
+            background: _palette(header, bg);
             border-radius: _size(border-radius);
             color: #fff;
             content: '\f0c9';
@@ -1744,7 +1784,8 @@ a.btn-social:hover {
       #navPanel {
         @include vendor('backface-visibility', 'hidden');
         @include vendor('transform', 'translateX(#{_size(navPanel) * -1})');
-        @include vendor('transition', ('transform #{_duration(navPanel)} ease'));
+        @include vendor('transition', ('transform #{_duration(navPanel)} ease', 'visibility #{_duration(navPanel)}'));
+        visibility: hidden;
         display: block;
         height: 100%;
         left: 0;
@@ -1753,7 +1794,7 @@ a.btn-social:hover {
         top: 0;
         width: _size(navPanel);
         z-index: _misc(z-index-base) + 2;
-        background: darken(_palette(header, bg), 10);
+        background: color.adjust(_palette(header, bg), $lightness: -10%);
         color: _palette(header, fg);
 
         .link {
@@ -1794,6 +1835,7 @@ a.btn-social:hover {
 
           #navPanel {
             @include vendor('transform', 'translateX(0)');
+            visibility: visible;
           }
         }
       }
@@ -1807,7 +1849,7 @@ a.btn-social:hover {
     /* Basic */
 
       body, input, select, textarea {
-        font-size: 11pt;
+        font-size: 0.917rem;
       }
 
       h2 {
@@ -1964,7 +2006,7 @@ a.btn-social:hover {
       }
 
       body, input, select, textarea {
-        font-size: 11pt;
+        font-size: 0.917rem;
       }
 
     /* Section/Article */
