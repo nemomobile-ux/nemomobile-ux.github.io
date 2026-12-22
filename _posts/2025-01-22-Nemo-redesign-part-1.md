@@ -34,7 +34,7 @@ settled on changing small elements first, like basic building blocks, starting w
 shown above, after which we'll crawl our way up and slowly redesign entire operating system.
 
 For now I've managed to port nemo to openSUSE so that I can work on it on my computer without
-hassle [build.opensuse.org/project/show/devel:NemoMobile](build.opensuse.org/project/show/devel:NemoMobile).
+hassle [build.opensuse.org/project/show/devel:NemoMobile](https://build.opensuse.org/project/show/devel:NemoMobile).
 So I'm going to start work soon as the design is in already.
 
 This is more of a beginning of the series. I'll document every struggle and process of redesigning entire OS going forward so stay tuned.

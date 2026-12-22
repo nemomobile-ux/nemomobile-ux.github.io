@@ -25,12 +25,11 @@ description: Latest posts
                                 <img src="{{ '/images/' | append: post.image.teaser | relative_url }}" alt="" itemprop="image">
                             {% else %}
                                 <img src="{{ '/images/' | append: site.teaser | relative_url }}" alt="" itemprop="image">{% endif %}
-                            <h4>{{ post.title }}</h3>
+                            <h4>{{ post.title }}</h4>
                             <p>{{ post.description }}</p>
                             <ul class="actions">
                                 <li><a href="{{ post.url | relative_url }}" class="button alt" aria-label="Learn More: {{ post.title | escape }}">Learn More</a></li>
                             </ul>
-                        </a>
                     </section>
                 </div>
             {% endfor %}        
