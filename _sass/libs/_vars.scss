@@ -28,9 +28,9 @@
 // Palette.
 	$palette: (
 		bg:					#f5f5f5,
-		fg:					#777,
-		fg-bold:			#646464,
-		fg-light:			#999,
+		fg:					#4d4d4d,
+		fg-bold:			#333,
+		fg-light:			#666,
 		border:				#e5e5e5,
 		border-bg:			#f8f8f8,
 		border2:			#dddddd,
@@ -51,43 +51,43 @@
 		),
 
 		accent2: (
-			bg:				#e66e2a,
-			fg:				mix(#e66e2a, #ffffff, 25%),
+			bg:				#b3470f,
+			fg:				mix(#b3470f, #ffffff, 25%),
 			fg-bold:		#ffffff,
-			fg-light:		mix(#e66e2a, #ffffff, 40%)
+			fg-light:		mix(#b3470f, #ffffff, 40%)
 		),
 
 		accent3: (
-			bg:				#7fcdb8,
-			fg:				mix(#7fcdb8, #ffffff, 25%),
+			bg:				#2b7a66,
+			fg:				mix(#2b7a66, #ffffff, 25%),
 			fg-bold:		#ffffff,
-			fg-light:		mix(#7fcdb8, #ffffff, 40%)
+			fg-light:		mix(#2b7a66, #ffffff, 40%)
 		),
 
 		accent4: (
-			bg:				#90b0ba,
-			fg:				mix(#90b0ba, #ffffff, 25%),
+			bg:				#4f727e,
+			fg:				mix(#4f727e, #ffffff, 25%),
 			fg-bold:		#ffffff,
-			fg-light:		mix(#90b0ba, #ffffff, 40%)
+			fg-light:		mix(#4f727e, #ffffff, 40%)
 		),
 
 		accent5: (
-			bg:				#e5cb95,
-			fg:				mix(#e5cb95, #ffffff, 25%),
+			bg:				#80631f,
+			fg:				mix(#80631f, #ffffff, 25%),
 			fg-bold:		#ffffff,
-			fg-light:		mix(#e5cb95, #ffffff, 40%)
+			fg-light:		mix(#80631f, #ffffff, 40%)
 		),
         accent6: (
-			bg:				#0091e5,
-			fg:				mix(#0091e5, #ffffff, 25%),
+			bg:				#006fb0,
+			fg:				mix(#006fb0, #ffffff, 25%),
 			fg-bold:		#ffffff,
-			fg-light:		mix(#0091e5, #ffffff, 40%)
+			fg-light:		mix(#006fb0, #ffffff, 40%)
 		),
         accent7: (
-			bg:				#e5cb95,
-			fg:				mix(#e5cb95, #ffffff, 25%),
+			bg:				#80631f,
+			fg:				mix(#80631f, #ffffff, 25%),
 			fg-bold:		#ffffff,
-			fg-light:		mix(#e5cb95, #ffffff, 40%)
+			fg-light:		mix(#80631f, #ffffff, 40%)
 		)
 
 	);

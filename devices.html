@@ -28,13 +28,13 @@ description: List of supported devices
                     <section class="box blog special">
                         <span class="image featured post-teaser">
                             {% if device.image.teaser %}
-                                <img src="{{ '/images/' | append: device.image.teaser | relative_url }}" alt="teaser" itemprop="image">
+                                <img src="{{ '/images/' | append: device.image.teaser | relative_url }}" alt="" itemprop="image">
                             {% else %}
-                                <img src="{{ '/images/' | append: site.teaser | relative_url }}" alt="teaser" itemprop="image">{% endif %}
+                                <img src="{{ '/images/' | append: site.teaser | relative_url }}" alt="" itemprop="image">{% endif %}
                             <h4>{{ device.name }}</h3>
                             <!-- p>{{ device.description }}</p -->
                             <ul class="actions">
-                                <li><a href="{{ device.url | relative_url }}" class="button alt">Learn More</a></li>
+                                <li><a href="{{ device.url | relative_url }}" class="button alt" aria-label="Learn More: {{ device.name | escape }}">Learn More</a></li>
                             </ul>
                         </a>
                     </section>
