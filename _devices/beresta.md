@@ -2,7 +2,7 @@
 name: "Beresta devkit"
 deviceType: "devkit"
 portType: "Native"
-linuxKernel: 5.10
+linuxKernel: "5.10"
 nemoVersion: nightly
 imagesLink: "https://download.opensuse.org/repositories/devel:/NemoMobile:/hw:/beresta/images/"
 description: "Development kit with the Rockchip RK3566. Nemo Mobile runs natively on it (no Halium), built on openSUSE Tumbleweed."
