@@ -7,7 +7,7 @@
 	$.fn.navList = function() {
 
 		var	$this = $(this);
-			$a = $this.find('a'),
+			$a = $this.find('a').not('[href="#"]'),
 			b = [];
 
 		$a.each(function() {

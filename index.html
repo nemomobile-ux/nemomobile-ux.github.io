@@ -37,14 +37,14 @@ description: Bringing freedom to mobile
 				<div class="features-row">
 					<section>
 						<a href="{{ '/devices' | relative_url }}">
-						<span class="icon major accent1 "><i class="fa-solid fa-mobile fa-inverse" data-fa-transform="grow-20"></i></span>
+						<span class="icon major accent1 "><i class="fa-solid fa-mobile fa-inverse" aria-hidden="true"></i></span>
 						<h3>Devices</h3>
 						</a>
 						<p>Will it work on your device? Are all peripherals supported?</p>
 					</section>
 					<section>
 						<a href="{{ '/installation' | relative_url }}">
-						<span class="icon major accent3"><i class="fa-solid fa-thumbs-up fa-inverse" data-fa-transform="grow-20"></i></span>
+						<span class="icon major accent3"><i class="fa-solid fa-thumbs-up fa-inverse" aria-hidden="true"></i></span>
 						<h3>Installation</h3>
 						</a>
 						<p>Read installation instructions and try it on your own</p>
@@ -53,14 +53,14 @@ description: Bringing freedom to mobile
 				<div class="features-row">
 					<section>
 						<a href="{{ '/sdk' | relative_url }}">
-						<span class="icon major accent2 "><i class="fa-solid fa-code fa-inverse" data-fa-transform="grow-20"></i></span>
+						<span class="icon major accent2 "><i class="fa-solid fa-code fa-inverse" aria-hidden="true"></i></span>
 						<h3>Development</h3>
 						</a>
 						<p>Use a virtual machine, explore the components, build packages, and create your own images</p>
 					</section>
 					<section>
 						<a href="{{ '/contributing' | relative_url }}">
-						<span class="icon major accent4"><i class="fa-solid fa-puzzle-piece fa-inverse" data-fa-transform="grow-20"></i></span>
+						<span class="icon major accent4"><i class="fa-solid fa-puzzle-piece fa-inverse" aria-hidden="true"></i></span>
 						<h3>Community</h3>
 						</a>
 						<p>Join our Telegram group, Matrix Group and check out our GitHub repos. We will be happy to answer any questions.</p>
@@ -78,11 +78,12 @@ description: Bringing freedom to mobile
 
 						       <span class="image featured post-teaser">
 						       {% if post.image.teaser %}
-                      <img src="{{ '/images/' | append: post.image.teaser | relative_url }}" alt="" itemprop="image" />
+                      <img src="{{ '/images/' | append: post.image.teaser | relative_url }}" alt="" itemprop="image" loading="lazy" />
                    {% else %}
-                      <img src="{{ '/images/' | append: site.teaser | relative_url }}" alt="" itemprop="image" />{% endif %}
+                      <img src="{{ '/images/' | append: site.teaser | relative_url }}" alt="" itemprop="image" loading="lazy" />{% endif %}
 						       </span>
 						       <h3>{{ post.title }}</h3>
+						       <p class="card-date"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %-d, %Y" }}</time></p>
 						       <p>{{ post.description }}</p>
 						       <ul class="actions">
 							       <li><a href="{{ post.url | relative_url }}" class="button alt" aria-label="Learn More: {{ post.title | escape }}">Learn More</a></li>

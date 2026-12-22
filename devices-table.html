@@ -19,6 +19,7 @@ description: Overview of which features works and which doesn't
         <!-- Main -->
                 <section id="blog" class="container" >
 <!--  assign sections_sorted = site.data.sections | sort: 'order'  -->
+<div class="table-wrapper" tabindex="0" role="region" aria-label="Devices table">
 <table>
 {% for device in site.devices %}
 
@@ -62,6 +63,7 @@ description: Overview of which features works and which doesn't
         </tr>
 {% endfor %}
 </table>
+</div>
 
 <div style="clear:both; "><a href="{{ '/devices' | relative_url }}" class="button alt">List</a><br/><br/></div>
 

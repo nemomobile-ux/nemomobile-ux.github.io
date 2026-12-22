@@ -1,18 +1,22 @@
-# Site navigation links
+# Site navigation links. Links with "top: true" are always visible, the others are in the More menu.
 
+- title: Devices
+  url: /devices/
+  top: true
 - title: Installation
   url: /installation/
+  top: true
+- title: Blogs
+  url: /blogs/
+  top: true
+- title: Contributing
+  url: /contributing/
+  top: true
 - title: Homescreen
   url: /glacier-home/
 - title: Components
   url: /qtquickcontrols-nemo/
 - title: SDK
   url: /sdk/
-- title: Contributing
-  url: /contributing/
 - title: Troubleshooting
   url: /troubleshooting/
-- title: Blogs
-  url: /blogs/
-- title: Devices
-  url: /devices/

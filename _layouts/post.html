@@ -24,7 +24,7 @@ layout: default
 		{% endif %}
 		<span class="date">{{ page.date | date: "%B %e, %Y" }}</span>
 		<h1>{{ page.title }}</h1>
-		{{ content }}
+		{{ content | replace: '<img ', '<img loading="lazy" ' }}
 		<footer class="page-footer">
 
 			{% if page.categories %}{% include page-author.html %}{% endif %}

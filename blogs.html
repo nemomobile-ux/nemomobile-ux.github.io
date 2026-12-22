@@ -22,14 +22,16 @@ description: Latest posts
                     <section class="box blog special">
                         <span class="image featured post-teaser">
                             {% if post.image.teaser %}
-                                <img src="{{ '/images/' | append: post.image.teaser | relative_url }}" alt="" itemprop="image">
+                                <img src="{{ '/images/' | append: post.image.teaser | relative_url }}" alt="" itemprop="image" loading="lazy">
                             {% else %}
-                                <img src="{{ '/images/' | append: site.teaser | relative_url }}" alt="" itemprop="image">{% endif %}
+                                <img src="{{ '/images/' | append: site.teaser | relative_url }}" alt="" itemprop="image" loading="lazy">{% endif %}
                             <h4>{{ post.title }}</h4>
+                            <p class="card-date"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %-d, %Y" }}</time></p>
                             <p>{{ post.description }}</p>
                             <ul class="actions">
                                 <li><a href="{{ post.url | relative_url }}" class="button alt" aria-label="Learn More: {{ post.title | escape }}">Learn More</a></li>
                             </ul>
+                        </span>
                     </section>
                 </div>
             {% endfor %}        

@@ -67,7 +67,7 @@ One of things visible on first sight is a new splash screen. It was necessary to
 image builds properly and also that it boots. This includes also changes in [u-boot files naming](https://gitlab.manjaro.org/manjaro-arm/applications/manjaro-arm-tools/-/commit/bcafde99f7b7d3c3a6e35dc7cb24110e364e4b38)
 in Manajro. Additionally, PineTab and its specific packages was added as possible target for building of ISO. Builds are passing, but I didn’t test it, because I don’t have device to test it.
 
-The support of PineTab required change in manjaro-arm-tools to [allow installation of device specific packages](http://manjaro-arm-tools and device specific packages)
+The support of PineTab required change in manjaro-arm-tools to [allow installation of device specific packages](https://github.com/nemomobile-ux/manjaro-arm-tools/commit/d46111f22e022d3d7a591257867d80398eafea32)
 for each manjaro edition. Previously, there were hack to allow device specific patches only for PinePhone.
 
 <iframe width="560" height="315" src="https://www.youtube.com/embed/-rY6YQFGFdw" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

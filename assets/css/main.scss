@@ -647,6 +647,11 @@ a.btn-social:hover {
         font-size: 2.5em;
       }
 
+      i {
+        font-size: 2.25em;
+        vertical-align: middle;
+      }
+
       &.accent1 {
         background: _palette(accent1, bg);
         color: _palette(accent1, fg-bold);
@@ -1432,6 +1437,10 @@ a.btn-social:hover {
   }
 
 
+  .card-date {
+    margin-bottom: 0.5em;
+  }
+
 /* Footer */
 
   #footer {
@@ -1766,7 +1775,7 @@ a.btn-social:hover {
         .link {
           border-bottom: 0;
           border-top: solid 1px rgba(255,255,255,0.05);
-          color: _palette(header, fg);
+          color: _palette(header, fg-bold);
           display: block;
           height: 44px;
           line-height: 44px;
@@ -1776,16 +1785,6 @@ a.btn-social:hover {
           &:first-child {
             border-top: 0;
           }
-
-          &.depth-0 {
-            color: _palette(header, fg-bold);
-          }
-
-          .indent-1 { display: inline-block; width: 1em; }
-          .indent-2 { display: inline-block; width: 2em; }
-          .indent-3 { display: inline-block; width: 3em; }
-          .indent-4 { display: inline-block; width: 4em; }
-          .indent-5 { display: inline-block; width: 5em; }
         }
       }
 
