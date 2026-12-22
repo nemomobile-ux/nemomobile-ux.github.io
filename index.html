@@ -83,7 +83,6 @@ description: Bringing freedom to mobile
                       <img src="{{ '/images/' | append: site.teaser | relative_url }}" alt="" itemprop="image" loading="lazy" />{% endif %}
 						       </span>
 						       <h3>{{ post.title }}</h3>
-						       <p class="card-date"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %-d, %Y" }}</time></p>
 						       <p>{{ post.description }}</p>
 						       <ul class="actions">
 							       <li><a href="{{ post.url | relative_url }}" class="button alt" aria-label="Learn More: {{ post.title | escape }}">Learn More</a></li>
