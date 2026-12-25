@@ -2386,6 +2386,43 @@ section#comments {
   max-height: 95%;
 }
 
+/* The arrows appear when the mouse comes to a screen edge */
+.lightbox button {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 15%;
+  display: flex;
+  align-items: center;
+  padding: 0 1em;
+  border: 0;
+  background: none;
+  color: #fff;
+  font-size: 2.5em;
+  opacity: 0;
+  transition: opacity 0.2s;
+  cursor: pointer;
+}
+
+.lightbox button:hover,
+.lightbox button:focus-visible {
+  opacity: 0.8;
+}
+
+.lightbox button[hidden] {
+  display: none;
+}
+
+.lightbox-previous {
+  left: 0;
+  justify-content: flex-start;
+}
+
+.lightbox-next {
+  right: 0;
+  justify-content: flex-end;
+}
+
 /* A row of pictures in a post: Markdown paragraph with {: .pictures} */
 
 .pictures {
