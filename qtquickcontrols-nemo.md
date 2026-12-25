@@ -24,7 +24,7 @@ Its Live Coding Arena runs QML that you type, on the device.
 
 ### Controls
 
-Import `Nemo.Controls`.
+`import Nemo.Controls`
 
 #### Windows and pages
 
@@ -101,7 +101,7 @@ To open the actions of an item, touch and hold it.
 
 ### Dialogs
 
-Import `Nemo.Dialogs`.
+`import Nemo.Dialogs`
 
 * Dialog: a message with one button
 * QueryDialog: a question, on the full screen or inline
@@ -116,7 +116,7 @@ Import `Nemo.Dialogs`.
 
 ### Theme
 
-Import `Nemo`. `Theme` gives the sizes and colors of the theme. Sizes follow the density of the screen, so a control
+`import Nemo` gives `Theme`: the sizes and colors of the theme. Sizes follow the density of the screen, so a control
 has the same physical size on every device. `Theme.colorToTheme()` fits a color that does not come from the theme,
 such as the color of a calendar, to the theme; `Theme.textColorOn()` picks a readable text color for it.
 
@@ -125,7 +125,7 @@ such as the color of a calendar, to the theme; `Theme.textColorOn()` picks a rea
 
 ### Notifications and status icons
 
-Import `Nemo.Notifications` to show a notification, and `org.nemomobile.statusnotifier` for an icon in the status bar.
+`import Nemo.Notifications` shows a notification, and `import org.nemomobile.statusnotifier` an icon in the status bar.
 The pages of Glacier components send them; they appear in the notification area and the status bar.
 
 [![Notifications](/images/glacier/controls/notifications-160.png)](/images/glacier/controls/notifications.png)
