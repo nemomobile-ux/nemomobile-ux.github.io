@@ -48,6 +48,11 @@ The names of the packages and of the repositories differ in some cases. For exam
 
 For the controls and an example app, see [Components](/qtquickcontrols-nemo/).
 
+## Test an app
+
+Glacier apps can run a scripted UI test that clicks, types, checks values and saves screenshots. See the
+[UI test steps](https://github.com/nemomobile-ux/libglacierapp/blob/master/doc/test-steps.md).
+
 ## Build a package
 
 The packages are built in the [Open Build Service](https://build.opensuse.org/project/show/devel:NemoMobile) (OBS) for

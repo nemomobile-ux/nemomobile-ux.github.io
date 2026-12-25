@@ -2360,3 +2360,42 @@ section#comments {
     }
   }
 }
+
+/* Lightbox (assets/js/lightbox.js) */
+
+.lightbox {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 20000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.9);
+  cursor: zoom-out;
+}
+
+.lightbox[hidden] {
+  display: none;
+}
+
+.lightbox img {
+  max-width: 95%;
+  max-height: 95%;
+}
+
+/* A row of pictures in a post: Markdown paragraph with {: .pictures} */
+
+.pictures {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+  align-items: flex-start;
+}
+
+.pictures img {
+  display: block;
+  max-width: 100%;
+}
