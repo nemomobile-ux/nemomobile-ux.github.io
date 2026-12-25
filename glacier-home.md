@@ -61,6 +61,7 @@ Calls numbers and contacts, and shows the call history.
 
 [![Dialer](/images/glacier/apps/dialer-180.png)](/images/glacier/apps/dialer.png)
 [![Call history](/images/glacier/apps/dialer2-180.png)](/images/glacier/apps/dialer2.png)
+[![Incoming call](/images/glacier/apps/dialer3-180.png)](/images/glacier/apps/dialer3.png)
 
 ### [Email](https://github.com/nemomobile-ux/glacier-mail)
 
