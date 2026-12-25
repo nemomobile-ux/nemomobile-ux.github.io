@@ -76,12 +76,12 @@ description: Bringing freedom to mobile
 
 					       <section class="box special">
 
-						       <span class="image featured post-teaser">
+						       <a href="{{ post.url | relative_url }}" class="image featured post-teaser" tabindex="-1" aria-hidden="true">
 						       {% if post.image.teaser %}
                       <img src="{{ '/images/' | append: post.image.teaser | relative_url }}" alt="" itemprop="image" loading="lazy" />
                    {% else %}
                       <img src="{{ '/images/' | append: site.teaser | relative_url }}" alt="" itemprop="image" loading="lazy" />{% endif %}
-						       </span>
+						       </a>
 						       <h3>{{ post.title }}</h3>
 						       <p>{{ post.description }}</p>
 						       <ul class="actions">
