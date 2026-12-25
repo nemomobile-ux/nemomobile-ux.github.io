@@ -18,6 +18,9 @@ with a keyboard, in portrait and in landscape.
 
 To try all controls on a device, open the app **Glacier components**. Its
 [source code](https://github.com/nemomobile-ux/qtquickcontrols-nemo/tree/master/examples) shows how to use each control.
+Its Live Coding Arena runs QML that you type, on the device.
+
+[![Live Coding Arena](/images/glacier/controls/livecoding-160.png)](/images/glacier/controls/livecoding.png)
 
 ### Controls
 
@@ -110,3 +113,20 @@ Import `Nemo.Dialogs`.
 [![QueryDialog, inline](/images/glacier/controls/querydialog-inline-160.png)](/images/glacier/controls/querydialog-inline.png)
 [![SelectionDialog](/images/glacier/controls/selectiondialog-160.png)](/images/glacier/controls/selectiondialog.png)
 [![CustomDialog](/images/glacier/controls/customdialog-160.png)](/images/glacier/controls/customdialog.png)
+
+### Theme
+
+Import `Nemo`. `Theme` gives the sizes and colors of the theme. Sizes follow the density of the screen, so a control
+has the same physical size on every device. `Theme.colorToTheme()` fits a color that does not come from the theme,
+such as the color of a calendar, to the theme; `Theme.textColorOn()` picks a readable text color for it.
+
+[![Sizes of the theme](/images/glacier/controls/sizes-160.png)](/images/glacier/controls/sizes.png)
+[![Colors in the theme](/images/glacier/controls/colors-160.png)](/images/glacier/controls/colors.png)
+
+### Notifications and status icons
+
+Import `Nemo.Notifications` to show a notification, and `org.nemomobile.statusnotifier` for an icon in the status bar.
+The pages of Glacier components send them; they appear in the notification area and the status bar.
+
+[![Notifications](/images/glacier/controls/notifications-160.png)](/images/glacier/controls/notifications.png)
+[![Status icon](/images/glacier/controls/statusnotify-160.png)](/images/glacier/controls/statusnotify.png)

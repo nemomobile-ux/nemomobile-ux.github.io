@@ -46,7 +46,7 @@ Takes photos, also with a high dynamic range (HDR), and videos.
 Wakes you up with alarms that can repeat on the days that you choose.
 
 [![List of alarms](/images/glacier/apps/alarm1-180.png)](/images/glacier/apps/alarm1.png)
-[![New alarm](/images/glacier/apps/alarm2-180.png)](/images/glacier/apps/alarm2.png)
+[![Edit alarm](/images/glacier/apps/alarm2-180.png)](/images/glacier/apps/alarm2.png)
 
 ### [Contacts](https://github.com/nemomobile-ux/glacier-contacts)
 
@@ -60,6 +60,7 @@ Your address book.
 Calls numbers and contacts, and shows the call history.
 
 [![Dialer](/images/glacier/apps/dialer-180.png)](/images/glacier/apps/dialer.png)
+[![Call history](/images/glacier/apps/dialer2-180.png)](/images/glacier/apps/dialer2.png)
 
 ### [Email](https://github.com/nemomobile-ux/glacier-mail)
 
@@ -91,6 +92,7 @@ Tests the display, the sensors, the sound, and the vibration of a device.
 Sends and receives text messages.
 
 [![Conversations](/images/apps/messages-180.png)](/images/apps/messages.png)
+[![Conversation](/images/glacier/apps/messages2-180.png)](/images/glacier/apps/messages2.png)
 
 ### [Music](https://github.com/nemomobile-ux/glacier-music)
 
