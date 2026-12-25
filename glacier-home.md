@@ -32,10 +32,10 @@ A calculator for everyday use.
 
 ### [Calendar](https://github.com/nemomobile-ux/glacier-calendar)
 
-Shows and edits your events. The pictures are from an older version.
+Shows and edits your events.
 
-[![Calendar, older version](/images/apps/calendar-180.png)](/images/apps/calendar.png)
-[![Calendar, older version](/images/apps/calendar2-180.png)](/images/apps/calendar2.png)
+[![Month](/images/apps/calendar-180.png)](/images/apps/calendar.png)
+[![Events of a day](/images/apps/calendar2-180.png)](/images/apps/calendar2.png)
 
 ### [Camera](https://github.com/nemomobile-ux/glacier-camera)
 
@@ -88,9 +88,9 @@ Tests the display, the sensors, the sound, and the vibration of a device.
 
 ### [Messages](https://github.com/nemomobile-ux/glacier-messages)
 
-Sends and receives text messages. The picture is from an older version.
+Sends and receives text messages.
 
-[![Messages, older version](/images/apps/messages-180.png)](/images/apps/messages.png)
+[![Conversations](/images/apps/messages-180.png)](/images/apps/messages.png)
 
 ### [Music](https://github.com/nemomobile-ux/glacier-music)
 
