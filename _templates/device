@@ -4,6 +4,8 @@ image:
   teaser:
   thumb:
 name: "Device"
+# false: not tested enough; hidden from the device list and table, page not built
+published: true
 deviceType: "phone"
 portType: "Native"
 deviceReleased:
