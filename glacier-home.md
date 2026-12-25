@@ -14,7 +14,7 @@ To develop Glacier, start with the [SDK](/sdk/). To develop an app, see [Compone
 [![App launcher](/images/glacier/app-launcher-325.png){: width="24%" }](/images/glacier/app-launcher.png)
 [![App switcher](/images/glacier/task-switcher-325.png){: width="24%" }](/images/glacier/task-switcher.png)
 [![Notifications and quick settings](/images/glacier/notifications-325.png){: width="24%" }](/images/glacier/notifications.png)
-[![Lock screen](/images/glacier/screensaver-325.png){: width="24%" }](/images/glacier/screensaver.png)
+[![Lock screen with notifications](/images/glacier/screensaver-325.png){: width="24%" }](/images/glacier/screensaver.png)
 
 ## Applications
 
