@@ -1,12 +1,15 @@
 ---
-layout: {{ layout }}
-title: {{ title }}
-modified:
-categories: {{ dir }}
+layout: post
+title:
+# The excerpt and the feature picture are also posted on Mastodon
 excerpt:
+modified: YYYY-MM-DD
+author:
 tags: []
 image:
   feature:
   teaser:
   thumb:
+  # Describes the feature picture for people who can't see it
+  alt:
 ---

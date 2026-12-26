@@ -11,6 +11,7 @@ image:
   feature: 2026-12-25-nemomobile-in-december-2026/themes.png
   teaser: 2026-12-25-nemomobile-in-december-2026/themes.png
   thumb: 2026-12-25-nemomobile-in-december-2026/themes.png
+  alt: Glacier Settings in a dark purple theme, with the list of settings on the left and the About page on the right
 ---
 
 December brought a preview of the new home screen, Nemo on the Xiaomi Pad 6, a reworked browser, messaging with
