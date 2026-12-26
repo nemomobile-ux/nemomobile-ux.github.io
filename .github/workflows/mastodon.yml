@@ -1,0 +1,63 @@
+name: Mastodon
+
+on:
+  push:
+    branches: [master]
+    paths: ['_posts/**']
+  workflow_dispatch:
+    inputs:
+      post:
+        description: Path of the blog post, for example _posts/2026-12-25-nemomobile-in-december-2026.md
+        required: true
+      publish:
+        description: Publish it on Mastodon (otherwise only print the text)
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  post:
+    # Not in forks and other branches
+    if: github.repository == 'nemomobile-ux/nemomobile-ux.github.io' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Post new blog posts
+        env:
+          MASTODON_URL: https://mastodon.social
+          MASTODON_TOKEN: ${{ secrets.MASTODON_TOKEN }}
+          PUBLISH: ${{ github.event_name == 'push' || inputs.publish }}
+          POST: ${{ inputs.post }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [ -n "$POST" ]; then
+              echo "$POST" > new-posts.txt
+          else
+              # Only added files: an edited or renamed post is not announced again
+              git diff --find-renames --diff-filter=A --name-only "$BEFORE" "$GITHUB_SHA" -- '_posts/*.md' > new-posts.txt
+          fi
+          while read -r post; do
+              ruby .github/scripts/mastodon-post.rb "$post"
+          done < new-posts.txt
+      - name: Link the blog posts to Mastodon
+        # Also when a later post failed: the published ones need their link
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- _posts; then
+              echo "Nothing published"
+              exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Link the blog post to Mastodon" -- _posts
+          git pull --rebase origin master
+          git push origin HEAD:master
+          # A push with the token of the workflow may not start the build of the website
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
