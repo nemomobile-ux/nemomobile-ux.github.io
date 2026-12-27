@@ -1,9 +1,11 @@
 // A picture that links to a larger picture opens the larger one over the page.
 // The address gets #image=FILE, so Back closes the picture and a shared address opens it.
 // Left and Right, or the arrows at the screen edges, show the previous and next picture.
+// The pictures slide like on a film roll; the neighbors load in the background.
 // Click or Escape closes it. Without JavaScript the link opens the picture itself.
 (function () {
 	var overlay, picture, previous, next, opener, pushed = false;
+	var preloaded = {};
 
 	function isPictureLink(link) {
 		return link && link.querySelector('img') && /\.(png|jpe?g|gif|webp)$/i.test(link.pathname);
@@ -30,7 +32,43 @@
 		return button;
 	}
 
-	function show(link) {
+	function preload(link) {
+		if (!link || preloaded[link.href]) return;
+		preloaded[link.href] = new Image();
+		preloaded[link.href].src = link.href;
+	}
+
+	// The new picture waits off the screen until it is decoded, so nothing blinks
+	function slide(link, delta) {
+		var outgoing = picture;
+		picture = document.createElement('img');
+		picture.alt = link.querySelector('img').alt;
+		picture.src = link.href;
+		var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+		if (!picture.animate || !picture.decode || reduced) {
+			overlay.replaceChild(picture, outgoing);
+			return;
+		}
+		var incoming = picture;
+		incoming.style.transform = 'translateX(' + delta * 100 + 'vw)';
+		overlay.insertBefore(incoming, previous);
+		incoming.decode().catch(function () {}).then(function () {
+			var options = { duration: 300, easing: 'ease-out' };
+			outgoing.animate([
+				{ transform: 'none' },
+				{ transform: 'translateX(' + -delta * 100 + 'vw)' }
+			], options).onfinish = function () {
+				outgoing.remove();
+			};
+			incoming.style.transform = '';
+			incoming.animate([
+				{ transform: 'translateX(' + delta * 100 + 'vw)' },
+				{ transform: 'none' }
+			], options);
+		});
+	}
+
+	function show(link, delta) {
 		if (!overlay) {
 			overlay = document.createElement('div');
 			overlay.className = 'lightbox';
@@ -45,13 +83,19 @@
 			document.body.appendChild(overlay);
 		}
 		opener = link;
-		picture.src = link.href;
-		picture.alt = link.querySelector('img').alt;
+		if (delta && !overlay.hidden) {
+			slide(link, delta);
+		} else {
+			picture.src = link.href;
+			picture.alt = link.querySelector('img').alt;
+		}
 		overlay.setAttribute('aria-label', picture.alt);
 		var links = pictureLinks();
 		var index = links.indexOf(link);
 		previous.hidden = index <= 0;
 		next.hidden = index >= links.length - 1;
+		preload(links[index - 1]);
+		preload(links[index + 1]);
 		overlay.hidden = false;
 		overlay.focus();
 	}
@@ -69,7 +113,7 @@
 		var link = links[links.indexOf(opener) + delta];
 		if (!link) return;
 		history.replaceState(null, '', '#image=' + encodeURIComponent(fileName(link)));
-		show(link);
+		show(link, delta);
 	}
 
 	// Shows the picture named in the address, or hides the overlay

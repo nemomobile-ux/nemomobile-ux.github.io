@@ -2373,6 +2373,7 @@ section#comments {
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
   background: rgba(0, 0, 0, 0.9);
   cursor: zoom-out;
 }
@@ -2381,7 +2382,14 @@ section#comments {
   display: none;
 }
 
+/* Centered on top of each other, so two pictures can slide at once */
 .lightbox img {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  margin: auto;
   max-width: 95%;
   max-height: 95%;
 }
